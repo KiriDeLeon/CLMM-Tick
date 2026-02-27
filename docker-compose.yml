@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  clmm-10tick:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clmm-10tick-bot
+    restart: unless-stopped
+    volumes:
+      - ./Config.yaml:/app/Config.yaml:ro
+      - ./logs:/app/logs
+    environment:
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1

@@ -1,0 +1,65 @@
+[package]
+name = "clmm-10tick"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# solana
+solana-account-decoder = "2.3.1"
+solana-client = "2.3.1"
+solana-sdk = "2.3.1"
+solana-transaction-status = "3.0.6"
+borsh = "0.10.4"
+bs58 = "0.5.1"
+hex = "0.4"
+base64 = "0.22.1"
+bincode = "1.3"
+
+# clmm
+carbon-raydium-clmm-decoder = "0.10.0"
+
+# spl
+spl-token = "8.0.0"
+spl-token-2022 = "9.0.0"
+spl-associated-token-account = "7.0.0"
+spl-memo = "6.0.0"
+
+# utils
+bytemuck = "1.24.0"
+clap = { version = "4.5.48", features = ["derive"] }
+
+# async
+tokio = { version = "1.47.1", features = ["full"] }
+anyhow = "1.0.100"
+reqwest = { version = "0.12.23", features = ["json"] }
+async-trait = "0.1"
+
+# postgres
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4"] }
+postgres-native-tls = "0.5"
+native-tls = "0.2"
+
+# crypto
+hmac = "0.12"
+sha2 = "0.10"
+
+# serialization
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# logs
+env_logger = "0.11.8"
+log = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+
+# telegram (optional)
+teloxide = { version = "0.12", features = ["macros"], optional = true }
+rand = { version = "0.8", optional = true }
+
+[features]
+default = ["telegram"]
+telegram = ["teloxide", "rand"]
+
+[dev-dependencies]
+tempfile = "3.8"

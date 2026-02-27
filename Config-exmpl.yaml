@@ -1,0 +1,25 @@
+rpc:
+  url:
+
+wallet:
+pool:
+
+strategy:
+  tick_range: 30
+  hold_blocks: 3
+  rebalance_threshold: 0.05
+
+balance:
+  volume: 0.2 #sol
+  balance_buffer: 0.1 # 10%
+  network_fee_reserve_sol: 0.05 #sol
+  base_fee: 0.0001 #SOL
+  priority_fee: 0.0005 #SOL
+
+telegram:
+  bot_key:
+  channel_id:
+
+hedge:
+  enabled: true
+  url: http://example-hedge:8080
